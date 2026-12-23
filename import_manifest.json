@@ -1,0 +1,18 @@
+{
+  "source": "https://github.com/FoodOntology/foodon",
+  "license": "CC BY 4.0 (see LICENSE-FoodOn.txt)",
+  "source_version": "http://purl.obolibrary.org/obo/foodon/releases/2026-09-20/foodon.owl",
+  "source_sha256": "b897bf64c1b265c422db9ee01e1235c10c0b809e7f02326ef810a52068347edf",
+  "distinct_ontology_terms": 890,
+  "leaf_terms": 683,
+  "group_counts_overlapping": {
+    "botanical_herbs_spices": 337,
+    "condiments": 317,
+    "flavorings_seasonings": 285,
+    "sauces_gravies": 146,
+    "stocks_broths": 13,
+    "vinegars": 37,
+    "soy_condiments": 8
+  },
+  "warning": "Terms include hierarchical groups, processed variants and possible out-of-scope food ingredients. Not unique spices or measured sensory profiles."
+}

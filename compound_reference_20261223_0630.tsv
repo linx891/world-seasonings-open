@@ -1,0 +1,23 @@
+chebi_id	name	inchikey	source_url	license_url	note
+CHEBI:2596	alliin	XUHLIQGRKRUKPH-DYEAUMGKSA-N	https://www.ebi.ac.uk/chebi/CHEBI:2596	https://www.ebi.ac.uk/chebi/about	(+)-L-alliin; neutral; defined sulfur and carbon stereochemistry; ChEBI/EMBL-EBI CC BY 4.0; identity reference only
+CHEBI:28411	allicin	JDLKFOPOAOFWQN-UHFFFAOYSA-N	https://www.ebi.ac.uk/chebi/CHEBI:28411	https://www.ebi.ac.uk/chebi/about	diallyl thiosulfinate; sulfur stereochemistry unspecified; ChEBI/EMBL-EBI CC BY 4.0; identity reference only
+CHEBI:18346	vanillin	MWOOGOJBHIARFG-UHFFFAOYSA-N	https://www.ebi.ac.uk/chebi/CHEBI:18346	https://www.ebi.ac.uk/chebi/about	4-hydroxy-3-methoxybenzaldehyde; not ortho-vanillin; ChEBI/EMBL-EBI CC BY 4.0; identity reference only
+CHEBI:179508	glucovanillin	LPRNQMUKVDHCFX-RKQHYHRCSA-N	https://www.ebi.ac.uk/chebi/CHEBI:179508	https://www.ebi.ac.uk/chebi/about	4-O-beta-D-glucosyl-vanillin; ChEBI/EMBL-EBI CC BY 4.0; identity reference only
+CHEBI:17580	linalool	CDOSHBSSFJOMGT-UHFFFAOYSA-N	https://www.ebi.ac.uk/chebi/CHEBI:17580	https://www.ebi.ac.uk/chebi/about	stereochemistry unspecified; ChEBI/EMBL-EBI CC BY 4.0; identity reference only
+CHEBI:28	(R)-linalool	CDOSHBSSFJOMGT-JTQLQIEISA-N	https://www.ebi.ac.uk/chebi/CHEBI:28	https://www.ebi.ac.uk/chebi/about	3R; ChEBI/EMBL-EBI CC BY 4.0; identity reference only
+CHEBI:98	(S)-linalool	CDOSHBSSFJOMGT-SNVBAGLBSA-N	https://www.ebi.ac.uk/chebi/CHEBI:98	https://www.ebi.ac.uk/chebi/about	3S; ChEBI/EMBL-EBI CC BY 4.0; identity reference only
+CHEBI:78333	linalyl acetate (stereo unspecified)	UWKAYLJWKGQEPM-UHFFFAOYSA-N	https://www.ebi.ac.uk/chebi/CHEBI:78333	https://www.ebi.ac.uk/chebi/about	stereochemistry unspecified; not necessarily racemate; ChEBI/EMBL-EBI CC BY 4.0; identity reference only
+CHEBI:78334	(R)-linalyl acetate	UWKAYLJWKGQEPM-LBPRGKRZSA-N	https://www.ebi.ac.uk/chebi/CHEBI:78334	https://www.ebi.ac.uk/chebi/about	3R; ChEBI/EMBL-EBI CC BY 4.0; identity reference only
+CHEBI:78335	(S)-linalyl acetate	UWKAYLJWKGQEPM-GFCCVEGCSA-N	https://www.ebi.ac.uk/chebi/CHEBI:78335	https://www.ebi.ac.uk/chebi/about	3S; ChEBI/EMBL-EBI CC BY 4.0; identity reference only
+CHEBI:79317	sinigrin	PHZOWSSBXJXFOR-GLVDENFASA-N	https://www.ebi.ac.uk/chebi/CHEBI:79317	https://www.ebi.ac.uk/chebi/about	neutral acid; not salt or anion; ChEBI/EMBL-EBI CC BY 4.0; identity reference only
+CHEBI:9162	sinigrin(1-)	PHZOWSSBXJXFOR-GLVDENFASA-M	https://www.ebi.ac.uk/chebi/CHEBI:9162	https://www.ebi.ac.uk/chebi/about	anion; ChEBI/EMBL-EBI CC BY 4.0; identity reference only
+CHEBI:73224	allyl isothiocyanate	ZOJBYZNEUISWFT-UHFFFAOYSA-N	https://www.ebi.ac.uk/chebi/CHEBI:73224	https://www.ebi.ac.uk/chebi/about	not allyl cyanide; ChEBI/EMBL-EBI CC BY 4.0; identity reference only
+CHEBI:3374	capsaicin	YKPUWZUDDOIDPM-SOFGYWHQSA-N	https://www.ebi.ac.uk/chebi/CHEBI:3374	https://www.ebi.ac.uk/chebi/about	E alkene; ChEBI/EMBL-EBI CC BY 4.0; identity reference only
+CHEBI:15409	(-)-menthol	NOOLISFMXDJSKH-KXUCPTDWSA-N	https://www.ebi.ac.uk/chebi/CHEBI:15409	https://www.ebi.ac.uk/chebi/about	1R 2S 5R; ChEBI/EMBL-EBI CC BY 4.0; identity reference only
+CHEBI:16015	L-glutamic acid	WHUUTDBJXJRKMK-VKHMYHEASA-N	https://www.ebi.ac.uk/chebi/CHEBI:16015	https://www.ebi.ac.uk/chebi/about	neutral acid; ChEBI/EMBL-EBI CC BY 4.0; identity reference only
+CHEBI:29985	L-glutamate(1-)	WHUUTDBJXJRKMK-VKHMYHEASA-M	https://www.ebi.ac.uk/chebi/CHEBI:29985	https://www.ebi.ac.uk/chebi/about	anion; ChEBI/EMBL-EBI CC BY 4.0; identity reference only
+CHEBI:64243	monosodium L-glutamate	LPUQAYUQRXPFSQ-DFWYDOINSA-M	https://www.ebi.ac.uk/chebi/CHEBI:64243	https://www.ebi.ac.uk/chebi/about	sodium salt; ChEBI/EMBL-EBI CC BY 4.0; identity reference only
+CHEBI:10136	(5S)-[6]-gingerol	NLDDIKRKFXEWBK-AWEZNQCLSA-N	https://www.ebi.ac.uk/chebi/CHEBI:10136	https://www.ebi.ac.uk/chebi/about	only [6]-gingerol not whole homolog family; ChEBI/EMBL-EBI CC BY 4.0; identity reference only
+CHEBI:10138	(E)-[6]-shogaol	OQWKEEOHDMUXEO-BQYQJAHWSA-N	https://www.ebi.ac.uk/chebi/CHEBI:10138	https://www.ebi.ac.uk/chebi/about	only E [6]-shogaol; ChEBI/EMBL-EBI CC BY 4.0; identity reference only
+CHEBI:6469	linalyl acetate (racemate)		https://www.ebi.ac.uk/chebi/CHEBI:6469	https://www.ebi.ac.uk/chebi/about	mixture; source representation duplicates R isomer key; key deliberately omitted; ChEBI/EMBL-EBI CC BY 4.0; identity reference only
+CHEBI:76310	(+/-)-menthol		https://www.ebi.ac.uk/chebi/CHEBI:76310	https://www.ebi.ac.uk/chebi/about	racemic mixture; no single molecular key assigned; ChEBI/EMBL-EBI CC BY 4.0; identity reference only
