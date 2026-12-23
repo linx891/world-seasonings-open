@@ -52,7 +52,22 @@ const REGION_NAMES={
  "Algeria":["阿尔及利亚","阿爾及利亞"],"Egypt":["埃及"],"Somalia":["索马里","索馬利亞"],
  "Australia":["澳大利亚","澳大利亞","澳洲"],"New Zealand":["新西兰","紐西蘭","新西蘭"],
  "Fiji":["斐济","斐濟"],"Cook Islands":["库克群岛","庫克群島"],"Tasmania":["塔斯马尼亚","塔斯馬尼亞"],
- "Hawaiʻi":["夏威夷","Hawaii"]
+ "Hawaiʻi":["夏威夷","Hawaii"],
+ "Saudi Arabia":["沙特阿拉伯","沙特","沙烏地阿拉伯"],"Yemen":["也门","葉門","也門"],"Iraq":["伊拉克"],
+ "Jordan":["约旦","約旦"],"Lebanon":["黎巴嫩"],"Kenya":["肯尼亚","肯亞","肯尼亞"],
+ "Tanzania":["坦桑尼亚","坦尚尼亞","坦桑尼亞"],"Sudan":["苏丹","蘇丹"],"Zanzibar":["桑给巴尔","桑給巴爾"],
+ "Upper Egypt":["上埃及"],"Beni Suef":["贝尼苏韦夫","貝尼蘇韋夫"],"Minya":["明亚","明亞"],"Assiut":["艾斯尤特"],"Qena":["基纳","基納"],
+ "Siwa":["锡瓦","錫瓦"],"Al-Karak":["卡拉克"],"Nineveh":["尼尼微"],"Al-Najaf":["纳杰夫","納傑夫"],"Rachaya":["拉沙亚","拉沙亞"],
+ "Thailand":["泰国","泰國"],"Cambodia":["柬埔寨"],"Vietnam":["越南"],"Laos":["老挝","寮國","老撾"],"Myanmar":["缅甸","緬甸"],
+ "Pa Tio, Yasothon":["帕缇奥、益梭通","帕緹奧、益梭通"],"Yasothon":["益梭通"],"Maha Sarakham":["玛哈沙拉堪","瑪哈沙拉堪"],
+ "Nakhon Nayok":["那空那育"],"Kalasin":["加拉信"],"Hung Yen":["兴安","興安"],"Hanoi":["河内","河內"],
+ "Ha Nam":["河南省（越南）"],"Nghe An":["乂安"],"Aceh":["亚齐","亞齊"],"North Sumatra":["北苏门答腊","北蘇門答臘"],
+ "Visayas":["米沙鄢","維薩亞斯"],"Ilocos":["伊洛科斯"],
+ "Haiti":["海地"],"Argentina":["阿根廷"],"Uruguay":["乌拉圭","烏拉圭"],"Ecuador":["厄瓜多尔","厄瓜多"],
+ "Colombia":["哥伦比亚","哥倫比亞"],"Caribbean":["加勒比","加勒比海"],"Canada":["加拿大"],"Quebec":["魁北克"],"Montreal":["蒙特利尔","蒙特利爾","蒙特婁"],
+ "Louisiana":["路易斯安那","路易斯安那州"],"Portugal":["葡萄牙"],"Alentejo":["阿连特茹","阿連特茹"],"Algarve":["阿尔加维","阿爾加維"],
+ "Rio Maior":["里奥马约尔","里奧馬約爾"],"Balkans":["巴尔干","巴爾幹"],"Sweden":["瑞典"],"Finland":["芬兰","芬蘭"],
+ "Tampere":["坦佩雷"],"Guam":["关岛","關島"],"Pacific Islands":["太平洋群岛","太平洋群島"]
 };
 const REGION_ALIAS=new Map(Object.entries(REGION_NAMES).flatMap(([name,aliases])=>
  [name,...aliases].map(alias=>[norm(alias),[name,...aliases]])));
@@ -81,9 +96,9 @@ function selectRecords(data,query,kind,group){
    :[t,...(QUERY_ALIAS[t]||[])].some(a=>hay.includes(norm(a))));
  });
 }
-const strings={en:{eyebrow:"Open reference index",title:"World Seasonings Atlas",intro:"Explore culinary seasonings and aroma research references. A source-linked index, not a recipe or safety guide.",qLabel:"Search terms, Chinese names, regions, or identifiers",kindLabel:"Record type",groupLabel:"Category",all:"All",placeholder:"e.g. vinegar, pepper, 胡椒, CHEBI:18346",previous:"Previous",next:"Next",source:"Source ↗",no:"No matching records. Try a broader term or change the filters.",foot:"FoodOn contributors and ChEBI/EMBL-EBI: CC BY 4.0 for attributed identity/ontology data. Other links are references only, not reuse permission. No food safety, therapeutic, sensory or recipe advice. Scope and translation review are ongoing. Source links require Internet access only when opened.",found:n=>n+" matching records",counts:"890 candidate terms · 247 reference-only entries · 22 chemical identities · counts are not unique spices"},zh:{eyebrow:"开放参考索引",title:"全球香料图谱",intro:"探索食用调味料和香气研究资料。这里是来源索引，并非配方或安全使用指南。",qLabel:"搜索名称、中英文、地区或编号",kindLabel:"记录类型",groupLabel:"类别",all:"全部",placeholder:"例如：醋、胡椒、pepper、CHEBI:18346",previous:"上一页",next:"下一页",source:"原始来源 ↗",no:"没有匹配记录，请尝试其他词或调整筛选。",foot:"FoodOn 贡献者与 ChEBI/EMBL-EBI：注明归属的术语及身份数据采用 CC BY 4.0。其他链接仅供参考，不代表转载或商用授权。不提供食品安全、药效、感官或配方建议。分类和翻译仍待核验；只有打开链接时才需要联网。",found:n=>"匹配 "+n+" 条",counts:"890 条待核验术语 · 247 条仅来源索引 · 22 条化学身份 · 不是独立香料数量"}};
+const strings={en:{eyebrow:"Open reference index",title:"World Seasonings Atlas",intro:"Explore culinary seasonings and aroma research references. A source-linked index, not a recipe or safety guide.",qLabel:"Search terms, Chinese names, regions, or identifiers",kindLabel:"Record type",groupLabel:"Category",all:"All",placeholder:"e.g. vinegar, pepper, 胡椒, CHEBI:18346",previous:"Previous",next:"Next",source:"Source ↗",no:"No matching records. Try a broader term or change the filters.",foot:"FoodOn contributors and ChEBI/EMBL-EBI: CC BY 4.0 for attributed identity/ontology data. Other links are references only, not reuse permission. No food safety, therapeutic, sensory or recipe advice. Scope and translation review are ongoing. Source links require Internet access only when opened.",found:n=>n+" matching records",counts:c=>c.candidate+" candidate terms · "+c.reference+" reference-only entries · "+c.identity+" chemical identities · counts are not unique spices"},zh:{eyebrow:"开放参考索引",title:"全球香料图谱",intro:"探索食用调味料和香气研究资料。这里是来源索引，并非配方或安全使用指南。",qLabel:"搜索名称、中英文、地区或编号",kindLabel:"记录类型",groupLabel:"类别",all:"全部",placeholder:"例如：醋、胡椒、pepper、CHEBI:18346",previous:"上一页",next:"下一页",source:"原始来源 ↗",no:"没有匹配记录，请尝试其他词或调整筛选。",foot:"FoodOn 贡献者与 ChEBI/EMBL-EBI：注明归属的术语及身份数据采用 CC BY 4.0。其他链接仅供参考，不代表转载或商用授权。不提供食品安全、药效、感官或配方建议。分类和翻译仍待核验；只有打开链接时才需要联网。",found:n=>"匹配 "+n+" 条",counts:c=>c.candidate+" 条待核验术语 · "+c.reference+" 条仅来源索引 · "+c.identity+" 条化学身份 · 不是独立香料数量"}};
 if(typeof document!=="undefined"){
- const data=JSON.parse(document.getElementById("data").textContent),$=id=>document.getElementById(id);let lang="en",page=0;const size=30;
+ const data=JSON.parse(document.getElementById("data").textContent),$=id=>document.getElementById(id);let lang="en",page=0;const size=30;const counts={candidate:0,reference:0,identity:0};data.forEach(r=>counts[r.kind]++);
  function el(tag,text,cls){const e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(cls)e.className=cls;return e}
  function options(sel,map,value){sel.replaceChildren();sel.append(new Option(strings[lang].all,""));Object.entries(map).forEach(([id,labels])=>sel.append(new Option(labels[lang==="en"?0:1],id)));sel.value=value||""}
  function render(){const s=strings[lang],rows=selectRecords(data,$("q").value,$("kind").value,$("group").value),pages=Math.max(1,Math.ceil(rows.length/size));page=Math.min(page,pages-1);$("notice").textContent=s.found(rows.length);$("results").replaceChildren();
@@ -91,7 +106,7 @@ if(typeof document!=="undefined"){
   rows.slice(page*size,(page+1)*size).forEach(r=>{const card=el("article",undefined,"card"),body=el("div");body.append(el("div",lang==="zh"&&r.zh?r.zh+" · "+r.name:r.name+(r.zh?" · "+r.zh:""),"title"));if(r.region||r.id||r.synonym)body.append(el("div",[r.id,r.region,r.synonym].filter(Boolean).join(" · "),"small"));const tags=el("div",undefined,"tags"),idx=lang==="en"?0:1;tags.append(el("span",KIND[r.kind][idx],"badge "+r.kind));r.groups.forEach(g=>tags.append(el("span",(GROUPS[g]||[g,g])[idx],"badge")));body.append(tags);card.append(body);const source=el("a",s.source,"source");source.href=r.url;source.target="_blank";source.rel="noopener noreferrer";card.append(source);$("results").append(card)});
  $("page").textContent=(page+1)+" / "+pages;$("previous").disabled=page===0;$("next").disabled=page>=pages-1;
  }
- function localize(){const s=strings[lang];["eyebrow","title","intro","qLabel","kindLabel","groupLabel","previous","next","counts","footer"].forEach(id=>$(id).textContent=s[id==="footer"?"foot":id]);document.documentElement.lang=lang==="zh"?"zh-Hans":"en";$("q").placeholder=s.placeholder;$("lang").textContent=lang==="en"?"中文":"English";$("lang").setAttribute("aria-label",lang==="en"?"Switch to Chinese":"切换英文");options($("kind"),KIND,$("kind").value);options($("group"),GROUPS,$("group").value);render()}
+ function localize(){const s=strings[lang];["eyebrow","title","intro","qLabel","kindLabel","groupLabel","previous","next","footer"].forEach(id=>$(id).textContent=s[id==="footer"?"foot":id]);$("counts").textContent=s.counts(counts);document.documentElement.lang=lang==="zh"?"zh-Hans":"en";$("q").placeholder=s.placeholder;$("lang").textContent=lang==="en"?"中文":"English";$("lang").setAttribute("aria-label",lang==="en"?"Switch to Chinese":"切换英文");options($("kind"),KIND,$("kind").value);options($("group"),GROUPS,$("group").value);render()}
  ["q","kind","group"].forEach(id=>$(id).addEventListener(id==="q"?"input":"change",()=>{page=0;render()}));$("lang").addEventListener("click",()=>{lang=lang==="en"?"zh":"en";localize()});$("previous").addEventListener("click",()=>{page--;render()});$("next").addEventListener("click",()=>{page++;render()});localize();
 }
 </script>

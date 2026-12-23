@@ -5,16 +5,16 @@ from html.parser import HTMLParser
 from urllib.parse import urlparse
 from build_index import records
 root=Path(__file__).resolve().parent
-files={"README.md","LICENSE-Code.txt","LICENSE-FoodOn.txt","build_index.py","verify.py","index.template.html","index.html","foodon_review_queue.csv","compound_reference_20261223_0630.tsv","reference_index.tsv","import_manifest.json"}
+files={"README.md","LICENSE-Code.txt","LICENSE-FoodOn.txt","build_index.py","verify.py","index.template.html","index.html","foodon_review_queue.csv","compound_reference_20261223_0630.tsv","reference_index.tsv","import_manifest.json","merge_references.py"}
 assert {p.name for p in root.iterdir() if p.is_file()}==files
 expected=records()
 html=(root/"index.html").read_text(encoding="utf-8")
 m=re.search(r'<script id="data" type="application/json">(.*?)</script>',html,re.S)
 assert m and json.loads(m.group(1))==expected
-assert len(expected)==1159
+assert len(expected)==1251
 from collections import Counter
-assert Counter(r['kind'] for r in expected)=={'candidate':890,'reference':247,'identity':22}
-assert Counter(r['groups'][0] for r in expected if r['kind']=='reference')=={'culinary':210,'aroma_research':37}
+assert Counter(r['kind'] for r in expected)=={'candidate':890,'reference':339,'identity':22}
+assert Counter(r['groups'][0] for r in expected if r['kind']=='reference')=={'culinary':302,'aroma_research':37}
 assert len({r['id'] for r in expected if r['kind']=='candidate'})==890
 assert len({r['id'] for r in expected if r['kind']=='identity'})==22
 assert all(r['name']!='Ma gen' for r in expected)
@@ -29,7 +29,12 @@ Check().feed(html)
 assert "connect-src 'none'" in html
 script=re.findall(r'<script>(.*?)</script>',html,re.S)[0]
 assert not re.search(r'\b(fetch|XMLHttpRequest|WebSocket|EventSource)\s*\(',script)
-js=script+"\nconst rows="+json.dumps(expected,ensure_ascii=False)+";\n"+"""
+# The first 247 reference rows are immutable original snapshot; classes otherwise unchanged.
+baseline_refs=[r for r in expected if r["kind"]=="reference"][:247]
+assert len(baseline_refs)==247
+assert Counter(r['groups'][0] for r in baseline_refs)=={'culinary':210,'aroma_research':37}
+baseline=[r for r in expected if r['kind']=='candidate']+baseline_refs+[r for r in expected if r['kind']=='identity']
+js=script+"\nconst rows="+json.dumps(baseline,ensure_ascii=False)+";\nconst expanded="+json.dumps(expected,ensure_ascii=False)+";\n"+"""
 const assert=require('node:assert/strict');
 assert.equal(selectRecords(rows,'','','').length,1159);
 assert.equal(selectRecords(rows,'','reference','').length,247);
@@ -44,6 +49,15 @@ assert.equal(selectRecords(rows,'epazote','identity','').length,0);
 assert.equal(selectRecords(rows,'zzzz_nonexistent_zzzz','','').length,0);
 assert.equal(selectRecords(rows,'Ma gen','reference','').filter(r=>r.name==='Ma gen').length,0);
 console.log('PASS: 12 JS search/filter checks');
+
+const newRegionExpectations=[['Egypt','埃及',8],['Saudi Arabia','沙特阿拉伯',1],['Yemen','也门',2],['Iraq','伊拉克',4],['Jordan','约旦',4],['Lebanon','黎巴嫩',4],['Kenya','肯尼亚',1],['Tanzania','坦桑尼亚',5],['Sudan','苏丹',1],['Thailand','泰国',13],['Cambodia','柬埔寨',5],['Vietnam','越南',3],['Laos','老挝',1],['Myanmar','缅甸',1],['Haiti','海地',2],['Argentina','阿根廷',3],['Uruguay','乌拉圭',1],['Ecuador','厄瓜多尔',1],['Colombia','哥伦比亚',3],['United States','美国',4],['Canada','加拿大',3],['Portugal','葡萄牙',5],['Sweden','瑞典',1],['Finland','芬兰',1],['Guam','关岛',2],['Balkans','巴尔干',3]];
+for(const [en,zh,n] of newRegionExpectations){
+ const a=selectRecords(expanded,en,'',''),b=selectRecords(expanded,zh,'','');
+ assert.equal(a.length,n,en+' expansion count');
+ assert.deepEqual(b,a,zh+' bilingual expansion parity');
+}
+console.log('PASS: new region expansion checks');
+
 
 const search=q=>selectRecords(rows,q,'','');
 for(const [english,chinese,count] of [
@@ -96,6 +110,7 @@ global.Option=class extends Element {constructor(text,value){super();this.textCo
 """+"\nelements.data.textContent="+json.dumps(m.group(1))+";\n"+script+"\n"+"""
 elements.q.value='Yunnan';elements.q.dispatch('input');
 assert.equal(elements.notice.textContent,'16 matching records');
+assert.equal(elements.counts.textContent,'890 candidate terms · 339 reference-only entries · 22 chemical identities · counts are not unique spices');
 let titles=elements.results.children.map(card=>card.children[0].children[0].textContent);
 elements.q.value='云南';elements.q.dispatch('input');
 assert.equal(elements.notice.textContent,'16 matching records');
@@ -103,9 +118,13 @@ assert.deepEqual(elements.results.children.map(card=>card.children[0].children[0
 elements.lang.dispatch('click');
 assert.equal(elements.notice.textContent,'匹配 16 条');
 assert.equal(elements.results.children.length,16);
+assert.equal(elements.counts.textContent,'890 条待核验术语 · 339 条仅来源索引 · 22 条化学身份 · 不是独立香料数量');
 elements.q.value='印度';elements.q.dispatch('input');
 assert.equal(elements.notice.textContent,'匹配 45 条');
 assert.equal(elements.results.children.length,30);
+elements.q.value='泰国';elements.q.dispatch('input');
+assert.equal(elements.notice.textContent,'匹配 13 条');
+assert.equal(elements.results.children.length,13);
 elements.kind.value='candidate';elements.kind.dispatch('change');
 assert.equal(elements.notice.textContent,'匹配 0 条');
 assert.equal(elements.results.children.length,1);
