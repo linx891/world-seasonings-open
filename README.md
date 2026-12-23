@@ -2,6 +2,8 @@
 
 Browse and search a preliminary multilingual index of culinary seasonings, condiments and aroma research terms. Open **index.html** locally in any modern browser, or use the CSV/TSV files. No account, API, installation, or network request is required for search. Source links open their publishers' sites only when selected.
 
+**[Join the taste experience / 参加世界有味体验 ↗](https://docs.google.com/forms/d/e/1FAIpQLSfqucsAD3dV92aTcaudxv0_KgDhCkYiVe2AF527GUcfUaZEuA/viewform)** · Adults only, voluntary anonymous feedback / 成年人自愿匿名反馈 · External Google Forms / 外部表单 · No identifying details requested / 不要求提供身份信息.
+
 **三类记录 / Three record classes**
 
 <!-- BEGIN DATA COUNTS -->

@@ -26,6 +26,25 @@ class Check(HTMLParser):
         assert not(any(k in attrs for k in ("src","srcset","action"))), (tag,attrs)
         assert not(tag=="link" and "href" in attrs)
 Check().feed(html)
+# Feedback is an ordinary opt-in link, not an embedded form or tracking script.
+form_url="https://docs.google.com/forms/d/e/1FAIpQLSfqucsAD3dV92aTcaudxv0_KgDhCkYiVe2AF527GUcfUaZEuA/viewform"
+class LinkCheck(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.matches=[]
+    def handle_starttag(self,tag,attrs):
+        attrs=dict(attrs)
+        if attrs.get("href")==form_url:
+            self.matches.append((tag,attrs))
+        assert tag not in {"iframe","form","embed","object"}, (tag,attrs)
+checker=LinkCheck()
+checker.feed(html)
+assert len(checker.matches)==1, "Expected one opt-in feedback link in generated HTML"
+tag,attrs=checker.matches[0]
+assert tag=="a" and attrs.get("target")=="_blank"
+assert set(attrs.get("rel","").split()) >= {"noopener","noreferrer"}
+assert form_url in (root/"README.md").read_text(encoding="utf-8")
+print("PASS: single external opt-in feedback link, no embedded form or identity input")
 assert "connect-src 'none'" in html
 script=re.findall(r'<script>(.*?)</script>',html,re.S)[0]
 assert not re.search(r'\b(fetch|XMLHttpRequest|WebSocket|EventSource)\s*\(',script)
