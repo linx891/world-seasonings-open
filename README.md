@@ -10,7 +10,7 @@ Browse and search a preliminary multilingual index of culinary seasonings, condi
 | Reference-only index | 247 | 210 culinary and 37 aroma-research name/region/source references; no article text or product formulations. |
 | ChEBI identity references | 22 | Chemical identifiers and identity notes only; not ingredient approval or sensory measurements. |
 
-Search with English or existing Chinese names; Chinese category terms and a small bilingual query vocabulary also resolve to English equivalents. Many FoodOn/ChEBI entries have only English names. Select a record class or category to narrow results. Coverage is preliminary and incomplete. One conservation-sensitive source record was excluded from the public reference index; it is not a material recommendation.
+Search with English or existing Chinese names; Chinese category terms and a bilingual query vocabulary also resolve to English equivalents. Common region names (e.g. Yunnan / 云南, China / 中国, India / 印度, Sri Lanka / 斯里兰卡) search only explicit region fields, not inferred origins or ingredient-name substrings. Combine region and ingredient terms with a space (e.g. 云南 pepper). Many FoodOn/ChEBI entries have only English names. Select a record class or category to narrow results. Coverage is preliminary and incomplete. One conservation-sensitive source record was excluded from the public reference index; it is not a material recommendation.
 
 ## Reuse, attribution and boundaries
 

@@ -23,12 +23,62 @@ const GROUPS={botanical_herbs_spices:["Botanical herbs & spices","植物香草�
 const KIND={candidate:["FoodOn · pending review","FoodOn · 待核验术语"],reference:["Reference only","仅来源索引"],identity:["ChEBI · identity only","ChEBI · 仅化学身份"]};
 const QUERY_ALIAS={"辣椒":["chili","chilli","pepper"],"胡椒":["pepper"],"香料":["spice","botanical_herbs_spices"],"香草":["herb","botanical_herbs_spices"],"调味料":["flavorings_seasonings","condiment"],"调味品":["condiment"],"醋":["vinegar"],"酱油":["soy sauce","soy_condiments"],"酱汁":["sauce","sauces_gravies"],"高汤":["stock","broth"],"香气":["aroma_research"],"化学":["chemical_identity"],"盐":["salt"],"大蒜":["garlic","alliin","allicin"],"姜":["ginger"],"肉桂":["cinnamon"],"薄荷":["mint","menthol"],"香草醛":["vanillin"],"香兰素":["vanillin"],"花椒":["sichuan pepper","zanthoxylum"],"孜然":["cumin"],"香菜":["coriander","cilantro"],"芥末":["mustard"],"姜黄":["turmeric","curcumin"]};
 function norm(v){return String(v||"").normalize("NFD").replace(/\p{M}/gu,"").toLowerCase().trim()}
+// A regional query matches explicit region metadata only, never a similar
+// ingredient name or substring. No inferred parent-region assignments.
+const REGION_NAMES={
+ "Yunnan":["云南","雲南"],"China":["中国","中國"],"India":["印度"],"Japan":["日本"],
+ "Guizhou":["贵州","貴州"],"Guangxi":["广西","廣西"],"Guangdong":["广东","廣東"],
+ "Sichuan":["四川"],"Hainan":["海南"],"Chongqing":["重庆","重慶"],"Jiangsu":["江苏","江蘇"],
+ "Shaanxi":["陕西","陝西"],"Xishuangbanna":["西双版纳","西雙版納"],
+ "Manipur":["曼尼普尔","曼尼普爾"],"Nagaland":["那加兰","那加蘭"],"Tripura":["特里普拉"],
+ "Assam":["阿萨姆","阿薩姆"],"Mizoram":["米佐拉姆"],"Sikkim":["锡金","錫金"],
+ "Western Ghats":["西高止山脉","西高止山脈"],"Himalaya":["喜马拉雅","喜馬拉雅"],
+ "Korea":["韩国","韓國"],"Nepal":["尼泊尔","尼泊爾"],"Bhutan":["不丹"],
+ "Bangladesh":["孟加拉国","孟加拉國","孟加拉"],"Maldives":["马尔代夫","馬爾代夫"],
+ "Sri Lanka":["斯里兰卡","斯里蘭卡"],"Tajikistan":["塔吉克斯坦"],"Iran":["伊朗"],
+ "Georgia":["格鲁吉亚","格魯吉亞"],"Oman":["阿曼"],"Türkiye":["土耳其","Turkey"],
+ "Southeast Asia":["东南亚","東南亞"],"Malaysia":["马来西亚","馬來西亞"],
+ "Singapore":["新加坡"],"Philippines":["菲律宾","菲律賓"],"Indonesia":["印度尼西亚","印度尼西亞","印尼"],
+ "North America":["北美"],"USA":["美国","美國","United States"],"Mexico":["墨西哥"],
+ "Peru":["秘鲁","秘魯"],"Brazil":["巴西"],"Chile":["智利"],"Jamaica":["牙买加","牙買加"],
+ "Puerto Rico":["波多黎各"],"Trinidad and Tobago":["特立尼达和多巴哥","千里達及托巴哥"],
+ "Spain":["西班牙"],"France":["法国","法國"],"Italy":["意大利","義大利","義國"],
+ "Greece":["希腊","希臘"],"United Kingdom":["英国","英國","UK"],"Hungary":["匈牙利"],
+ "Slovenia":["斯洛文尼亚","斯洛維尼亞"],"Bulgaria":["保加利亚","保加利亞"],
+ "Africa":["非洲"],"West Africa":["西非"],"South Africa":["南非"],"Horn of Africa":["非洲之角"],
+ "Tunisia":["突尼斯","突尼西亞"],"Senegal":["塞内加尔","塞內加爾"],"Benin":["贝宁","貝寧"],
+ "Ghana":["加纳","迦納"],"Nigeria":["尼日利亚","奈及利亞"],"Burkina Faso":["布基纳法索","布吉納法索"],
+ "Ethiopia":["埃塞俄比亚","衣索比亞"],"Eritrea":["厄立特里亚","厄利垂亞"],"Morocco":["摩洛哥"],
+ "Algeria":["阿尔及利亚","阿爾及利亞"],"Egypt":["埃及"],"Somalia":["索马里","索馬利亞"],
+ "Australia":["澳大利亚","澳大利亞","澳洲"],"New Zealand":["新西兰","紐西蘭","新西蘭"],
+ "Fiji":["斐济","斐濟"],"Cook Islands":["库克群岛","庫克群島"],"Tasmania":["塔斯马尼亚","塔斯馬尼亞"],
+ "Hawaiʻi":["夏威夷","Hawaii"]
+};
+const REGION_ALIAS=new Map(Object.entries(REGION_NAMES).flatMap(([name,aliases])=>
+ [name,...aliases].map(alias=>[norm(alias),[name,...aliases]])));
+const MAX_REGION_WORDS=Math.max(...Array.from(REGION_ALIAS.keys(),key=>key.split(" ").length));
+function queryTerms(query){
+ const words=norm(query).split(/\s+/).filter(Boolean),terms=[];
+ for(let i=0;i<words.length;){
+  let length=Math.min(MAX_REGION_WORDS,words.length-i);
+  while(length>1&&!REGION_ALIAS.has(words.slice(i,i+length).join(" ")))length--;
+  terms.push(words.slice(i,i+length).join(" "));i+=length;
+ }
+ return terms;
+}
+const REGION_MATCHERS=new Map([...REGION_ALIAS].map(([alias,names])=>[alias,names.map(name=>{
+ const escaped=norm(name).replace(/[.*+?^\${}()|[\]\\]/g,"\\$&");
+ return new RegExp("(?:^|[^\\p{L}\\p{N}])"+escaped+"(?=$|[^\\p{L}\\p{N}])","u");
+})]));
 function selectRecords(data,query,kind,group){
- const terms=norm(query).split(/\s+/).filter(Boolean);
+ const terms=queryTerms(query);
  return data.filter(r=>{
   if(kind && r.kind!==kind || group && !r.groups.includes(group)) return false;
   const labels=r.groups.flatMap(g=>GROUPS[g]||[g]);const hay=norm([r.name,r.zh,r.synonym,r.region,r.id,...r.groups,...labels,...KIND[r.kind]].join(" "));
-  return terms.every(t=>[t,...(QUERY_ALIAS[t]||[])].some(a=>hay.includes(norm(a))));
+  const region=norm(r.region);
+  return terms.every(t=>REGION_MATCHERS.has(t)
+   ?REGION_MATCHERS.get(t).some(pattern=>pattern.test(region))
+   :[t,...(QUERY_ALIAS[t]||[])].some(a=>hay.includes(norm(a))));
  });
 }
 const strings={en:{eyebrow:"Open reference index",title:"World Seasonings Atlas",intro:"Explore culinary seasonings and aroma research references. A source-linked index, not a recipe or safety guide.",qLabel:"Search terms, Chinese names, regions, or identifiers",kindLabel:"Record type",groupLabel:"Category",all:"All",placeholder:"e.g. vinegar, pepper, 胡椒, CHEBI:18346",previous:"Previous",next:"Next",source:"Source ↗",no:"No matching records. Try a broader term or change the filters.",foot:"FoodOn contributors and ChEBI/EMBL-EBI: CC BY 4.0 for attributed identity/ontology data. Other links are references only, not reuse permission. No food safety, therapeutic, sensory or recipe advice. Scope and translation review are ongoing. Source links require Internet access only when opened.",found:n=>n+" matching records",counts:"890 candidate terms · 247 reference-only entries · 22 chemical identities · counts are not unique spices"},zh:{eyebrow:"开放参考索引",title:"全球香料图谱",intro:"探索食用调味料和香气研究资料。这里是来源索引，并非配方或安全使用指南。",qLabel:"搜索名称、中英文、地区或编号",kindLabel:"记录类型",groupLabel:"类别",all:"全部",placeholder:"例如：醋、胡椒、pepper、CHEBI:18346",previous:"上一页",next:"下一页",source:"原始来源 ↗",no:"没有匹配记录，请尝试其他词或调整筛选。",foot:"FoodOn 贡献者与 ChEBI/EMBL-EBI：注明归属的术语及身份数据采用 CC BY 4.0。其他链接仅供参考，不代表转载或商用授权。不提供食品安全、药效、感官或配方建议。分类和翻译仍待核验；只有打开链接时才需要联网。",found:n=>"匹配 "+n+" 条",counts:"890 条待核验术语 · 247 条仅来源索引 · 22 条化学身份 · 不是独立香料数量"}};
